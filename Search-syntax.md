@@ -9,8 +9,8 @@ what's wrong, with a button to Search Syntax.
 ## Words
 
 A search finds the demos that have **every word** you type in their file name, map, server,
-recording player, tags, bookmarks or killstreaks. Case and accents don't matter, and a word only
-has to be part of a name: `upward` finds `pl_upward`.
+recording player, tags or bookmarks. Case and accents don't matter, and a word only has to be
+part of a name: `upward` finds `pl_upward`.
 
 | Search | Finds |
 | --- | --- |
@@ -43,7 +43,7 @@ A field looks into one part of a demo: `map:upward` finds the demos whose map ha
 | `chat:` | What a player said in the chat, e.g. `chat:gg` (see [Chat](#chat)) |
 | `kill:` | A kill a player made, by its weapon, the victim's class, or `drop` or `airshot` (see [Kills](#kills)) |
 | `tag:` | A tag |
-| `event:` | The text of a bookmark or killstreak |
+| `bookmark:` | The text of a bookmark |
 | `folder:` | The folder's label or path |
 | `recorded:` | When it was recorded, e.g. `recorded:2026-10` or `recorded:-7d` |
 | `length:` | How long it plays, e.g. `length:>20min` or `length:10:00..30:00` |
@@ -52,8 +52,11 @@ A field looks into one part of a demo: `map:upward` finds the demos whose map ha
 | `airshots:` | A player's hits on an enemy blast jumping |
 | `streak:` | The most kills a player made in one life, e.g. `streak:>=10` |
 | `type:pov`, `type:stv` | Demos a player recorded, or SourceTV |
-| `has:tags`, `has:events`, `has:bookmarks`, `has:killstreaks` | Demos with any; `-has:tags`, without |
+| `has:tags`, `has:bookmarks` | Demos with any; `-has:tags`, without |
 | `has:played` | Demos you've played from Fragbook, or marked as played; `-has:played`, the others |
+
+The killstreaks TF2 marks in a demo, which its details list with the bookmarks, aren't searched:
+`streak:` finds streaks, of any player, in SourceTV demos too.
 
 The field names don't care about case: `Map:` is `map:`. A name that isn't a field is searched
 as text, and the bar asks whether you meant the field it's closest to, as for `palyer:`.
