@@ -1,5 +1,6 @@
-The details page shows a picture of the demo's map beside its name. Fragbook has about 270 of
-them, which came from DemoMan, and a map without one shows a placeholder that links here. To add
+The library's rows, and a demo's details page beside its name, show a picture of the demo's map.
+Fragbook has about 270 of them, which came from DemoMan. A map without one shows "No thumbnail
+available." instead, and on the details page a **Contribute** button that links here. To add
 one:
 
 1. **Take a screenshot** of the map in TF2, at a spot that shows which map it is: a well-known
