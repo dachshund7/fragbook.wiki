@@ -253,7 +253,7 @@ the one the search names first.
 
 | Search | Finds |
 | --- | --- |
-| `upward -tag:watched` | Demos on Upward you haven't tagged as watched |
+| `upward tag:scrim` | Demos on Upward you've tagged as scrims |
 | `-has:played recorded:-7d` | This week's demos you haven't played yet |
 | `type:stv player:76561197970669109 class:medic` | SourceTV demos where that player played Medic |
 | `map:(process OR gullywash) length:>25min` | Long games on Process or Gullywash |
