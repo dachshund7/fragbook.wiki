@@ -4,7 +4,7 @@ it in the app.
 
 The search runs as you type, and colors the fields and the operators it reads. When it can't
 make sense of something, the field turns red and underlines it, and a bar above the list says
-what's wrong, with a button to Search Syntax.
+what's wrong, with a button that opens Search Syntax.
 
 ## Words
 
@@ -15,16 +15,17 @@ part of a name: `upward` finds `pl_upward`.
 | Search | Finds |
 | --- | --- |
 | `upward uncletopia` | Demos with both words |
-| `"good game"` | The phrase, as it's written |
+| `"good game"` | The phrase, its words together and in that order |
 | `upward OR borneo` | Demos with either word |
 | `-upward` | Demos without the word; `NOT upward` does the same |
 | `(upward OR borneo) uncletopia` | Parentheses group words |
 
-- `OR` and `NOT` count only in capitals: `or` and `not` are words like any other.
+- `OR`, `NOT` and `AND` count only in capitals: `or`, `not` and `and` are words like any other.
+  `AND` is what a space already means, so `upward AND uncletopia` is `upward uncletopia`.
 - Words side by side go together before `OR`: `a b OR c` is `(a b) OR c`.
 - `-` leaves out only at the start of a word, so `cp-orange` is one word.
-- A `"` starts a phrase only at the start of a word, so `5"9` is just text. Inside a phrase,
-  `\"` is a quote and `\\` a backslash: `"5\"9 x"`.
+- A `"` starts a phrase only at the start of a word or of a field's value, so `5"9` is just
+  text. Inside a phrase, `\"` is a quote and `\\` a backslash: `"5\"9 x"`.
 - A SteamID on its own, in any form, finds the demos that player is in (see
   [Players](#players)).
 
@@ -56,18 +57,20 @@ A field looks into one part of a demo: `map:upward` finds the demos whose map ha
 | `has:played` | Demos you've played from Fragbook, or marked as played; `-has:played`, the others |
 
 The killstreaks TF2 marks in a demo, which its details list with the bookmarks, aren't searched:
-`streak:` finds streaks, of any player, in SourceTV demos too.
+words, `bookmark:` and `has:bookmarks` leave them out. `streak:` finds streaks instead, any
+player's, in SourceTV demos too.
 
 The field names don't care about case: `Map:` is `map:`. A name that isn't a field is searched
-as text, and the bar asks whether you meant the field it's closest to, as for `palyer:`.
+as text, and the bar asks whether you meant the field it's closest to, as `player:` for
+`palyer:`.
 
 A field takes an **operator** after its name:
 
 | Search | Finds |
 | --- | --- |
 | `map:upward` | The map has `upward` in it |
-| `map:=pl_upward` | The map is `pl_upward`, all of it |
-| `map:!=pl_upward` | The map is anything but `pl_upward` |
+| `map:=pl_upward` | The map is `pl_upward`, all of it; `==` does the same |
+| `map:!=pl_upward` | The map is anything but `pl_upward`; `<>` does the same |
 | `-map:upward` | The map doesn't have `upward` in it |
 | `map:(upward OR borneo)` | Either: the field applies to each value in the parentheses |
 | `server:"Uncletopia \| Seattle"` | A value with spaces, in quotes |
@@ -79,9 +82,10 @@ Dates, lengths, sizes and counts also compare, with `<`, `<=`, `>` and `>=`, and
 
 The players in a demo, and what they played, did and said, are known once Fragbook has analyzed
 the demo, which it does in the background (unless that's turned off in the settings, or paused
-while TF2 runs). Until then, a search about players can't tell whether the demo matches: the bar
-below the list counts those demos as **not analyzed yet**, and they show up once they are. It
-counts the demos that **couldn't be analyzed** too, which such a search can't tell about either.
+while TF2 runs; see [Background analysis](Files-and-settings#background-analysis)). Until then,
+a search about players can't tell whether the demo matches: the bar below the list counts those
+demos as **not analyzed yet**, and they show up once they are. It counts the demos that
+**couldn't be analyzed** too, which such a search can't tell about either.
 
 `server:` is about the demo, but a POV demo's header has only the server's address. Fragbook
 reads the server's name from the start of the demo as it adds it to the library, so only a POV
@@ -220,18 +224,18 @@ and the bar says why.
 **Tab completes** the word at the cursor, from your library: the field names, then the values
 the library has for them, such as file names, maps, servers, the recording players, tags,
 bookmarks and the players, and for `kill:` the weapons and kill icons. Where there's one
-completion, Tab takes it; where there are several, a list opens, so that it doesn't cover the
-demos while you type:
+completion, Tab takes it. Where there are several, Tab opens a list of them; the list opens only
+when you ask for it, so that it doesn't cover the demos while you type:
 
 - Tab and Shift+Tab go round the list, and Up and Down choose in it.
 - Return takes the one chosen, and Escape closes the list.
 - Down opens the list too, wherever the cursor is.
 
-A player completes to their SteamID, as `player:[U:1:10403381]`, which finds every demo of
+A player completes to their SteamID, such as `player:[U:1:10403381]`, which finds every demo of
 theirs, whatever name they had in it. Their name or the start of their SteamID, in any form,
 finds them in the list.
 
-In the library, Ctrl+F puts the cursor in the search.
+The library's other keys are in [Keyboard shortcuts](Using-Fragbook#keyboard-shortcuts).
 
 ## Picking a map or a player
 
@@ -249,8 +253,9 @@ the search found: the lines, the kills, the airshots, or the kills of each strea
 the **Search Matches** button above the timeline shows the rest again, with the matches marked.
 
 A demo opened from a search for players, such as `player:[U:1:10403381]` or `class:sniper`,
-shows the player it found on its players tab, rather than the one who recorded it: of several,
-the one the search names first.
+shows a player it found on its players tab, rather than the one who recorded it. Where the
+search names several players, it's one the first of them finds; where that's several, as with
+`class:sniper`, it's the recording player if they're one, or else the one with the most points.
 
 ## Examples
 
