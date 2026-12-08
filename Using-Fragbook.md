@@ -32,8 +32,8 @@ and [records a clip](Recording-a-clip) of it.
 
 ### Players
 
-The players tab has each team's scoreboard, rebuilt from everything the demo holds, SourceTV
-demos included.
+The players tab has each team's scoreboard, rebuilt from everything the demo holds: a SourceTV
+demo has every stat, and a POV demo keeps the players out of view up to date.
 
 - Click a column's header (**Name**, **Score**, **K**, **A** or **D**) to sort both teams by it,
   and click it again to reverse the order. Ties are sorted by score, then by name.
@@ -59,9 +59,10 @@ not killstreaks, as the search does (see [Search syntax](Search-syntax#fields)).
 
 The timeline lists what happened in the match, in order.
 
-- **Categories**: show or hide **Killfeed**, **Killstreaks**, **Captures**, **Chat**, **Player
-  joins** (joins, leaves, team changes and name changes), **Rounds and pauses**, **Airshots**
-  and **Ubers**.
+- **The categories menu** shows or hides **Killfeed**, **Killstreaks**, **Captures**, **Chat**,
+  **Player joins** (joins, leaves, team changes and name changes), **Rounds and pauses**,
+  **Airshots** and **Ubers**. Its button says how many show, as **All Categories**, or **Show**
+  in a narrow window.
 - **All Players**: pick one or more players, listed by team with the class they played most, to
   see only their highlights. A long list has a search. Click **All Players** in the list to see
   everyone again.
